@@ -1,0 +1,1042 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ISEOLUWA DEV | Developer & Cybersecurity Portfolio</title>
+
+<meta name="description"
+content="Iseoluwa's portfolio. Frontend development, cybersecurity learning, Termux and Linux experiments.">
+
+<meta name="theme-color" content="#07100b">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #070d09;
+  --surface: #0d1710;
+  --card: #101d14;
+  --green: #42f58b;
+  --green-dark: #1b9d58;
+  --white: #f4fff6;
+  --muted: #9caf9f;
+  --border: rgba(66,245,139,.17);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.green {
+  color: var(--green);
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(7,13,9,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 12px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--green);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--green);
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid var(--green);
+  border-radius: 5px;
+  background: var(--green);
+  color: #061109;
+  font-weight: 700;
+  font-size: 13px;
+  transition: .3s;
+  margin: 5px 7px 5px 0;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px rgba(66,245,139,.25);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--green);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3,10,6,.97),
+      rgba(3,10,6,.85),
+      rgba(3,10,6,.58)
+    ),
+    url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content {
+  max-width: 800px;
+  padding: 100px 0;
+}
+
+.terminal-label {
+  display: inline-block;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  background: rgba(66,245,139,.06);
+  color: var(--green);
+  font: 12px 'JetBrains Mono', monospace;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(40px,7vw,76px);
+  line-height: 1.13;
+  letter-spacing: -3px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.typing {
+  color: var(--green);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(15px,2vw,19px);
+  min-height: 32px;
+  margin-bottom: 22px;
+}
+
+.hero p {
+  color: #bac8bc;
+  max-width: 650px;
+  margin-bottom: 25px;
+  font-size: 15px;
+}
+
+.status {
+  color: var(--green);
+  font: 11px 'JetBrains Mono', monospace;
+  margin-top: 28px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 95px 0;
+  scroll-margin-top: 75px;
+}
+
+.section-tag {
+  color: var(--green);
+  font: 12px 'JetBrains Mono', monospace;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(28px,4vw,40px);
+  margin-bottom: 12px;
+}
+
+.section-title span {
+  color: var(--green);
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 680px;
+  margin-bottom: 35px;
+  font-size: 14px;
+}
+
+/* BACKGROUND IMAGES */
+
+#about {
+  background:
+    linear-gradient(rgba(7,13,9,.95),rgba(7,13,9,.97)),
+    url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=85");
+  background-size: cover;
+  background-position: center;
+}
+
+#skills {
+  background:
+    linear-gradient(rgba(5,13,8,.93),rgba(5,13,8,.97)),
+    url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=85");
+  background-size: cover;
+  background-position: center;
+}
+
+#projects {
+  background:
+    linear-gradient(rgba(4,11,7,.91),rgba(4,11,7,.97)),
+    url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=85");
+  background-size: cover;
+  background-position: center;
+}
+
+#labs {
+  background:
+    linear-gradient(rgba(4,10,6,.91),rgba(4,10,6,.97)),
+    url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=85");
+  background-size: cover;
+  background-position: center;
+}
+
+#github {
+  background:
+    linear-gradient(rgba(5,13,8,.96),rgba(5,13,8,.97)),
+    url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=85");
+  background-size: cover;
+  background-position: center;
+}
+
+/* CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.card {
+  background: rgba(13,27,17,.91);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 25px;
+  backdrop-filter: blur(12px);
+  transition: .35s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--green);
+  box-shadow: 0 15px 35px rgba(66,245,139,.08);
+}
+
+.card h3 {
+  color: var(--green);
+  margin-bottom: 12px;
+  font-size: 17px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card-icon {
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tags span {
+  padding: 5px 9px;
+  background: rgba(66,245,139,.08);
+  border: 1px solid var(--border);
+  color: var(--green);
+  font: 10px 'JetBrains Mono', monospace;
+  border-radius: 3px;
+}
+
+/* ABOUT */
+
+.about-box {
+  background: rgba(13,27,17,.9);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 30px;
+  max-width: 850px;
+}
+
+.about-box p {
+  color: #bdcabe;
+  font-size: 14px;
+}
+
+/* PROJECT LINKS */
+
+.project-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--green);
+  font: 12px 'JetBrains Mono', monospace;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+/* LEARNING TERMINAL */
+
+.terminal {
+  background: #050a06;
+  border: 1px solid #24412c;
+  border-radius: 9px;
+  overflow: hidden;
+  max-width: 850px;
+}
+
+.terminal-head {
+  background: #152319;
+  padding: 12px 17px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.terminal-body {
+  padding: 25px;
+  font: 13px/2 'JetBrains Mono', monospace;
+  color: #c0d4c4;
+}
+
+.terminal-body span {
+  color: var(--green);
+}
+
+/* CV */
+
+.cv-box {
+  border: 1px solid var(--border);
+  background: rgba(13,27,17,.92);
+  border-radius: 10px;
+  padding: 30px;
+  max-width: 800px;
+}
+
+/* GITHUB */
+
+.github-box {
+  background: rgba(13,27,17,.9);
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.github-box img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 15px auto;
+}
+
+/* CONTACT */
+
+#contact {
+  background:
+    linear-gradient(rgba(5,13,8,.94),rgba(5,13,8,.97)),
+    url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=85");
+  background-size: cover;
+  background-position: center;
+}
+
+.contact-box {
+  background: rgba(12,27,17,.94);
+  border: 1px solid var(--border);
+  padding: 40px 25px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 15px auto 25px;
+  max-width: 600px;
+}
+
+.email {
+  color: var(--green);
+  display: block;
+  margin: 15px;
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #040805;
+  border-top: 1px solid var(--border);
+  padding: 30px 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer span {
+  color: var(--green);
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cursor {
+  animation: blink .8s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: #08110b;
+    flex-direction: column;
+    gap: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 80vh;
+    background-position: 60% center;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  section {
+    padding: 70px 0;
+  }
+
+  .contact-box {
+    padding: 30px 15px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+<div class="container">
+<nav>
+
+<a href="#home" class="logo">ISEOLUWA.DEV<span>_</span></a>
+
+<button class="menu-btn" id="menuBtn"
+aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#labs">Security Labs</a></li>
+<li><a href="#github">GitHub</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+</div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-content reveal">
+
+<div class="terminal-label">
+[ SYSTEM INITIALIZED ] WELCOME TO MY PORTFOLIO
+</div>
+
+<h1>
+Hi, I'm <span>ISEOLUWA.</span><br>
+I Build. I Explore.<br>
+I Secure.
+</h1>
+
+<div class="typing">
+<span id="typingText"></span><span class="cursor">_</span>
+</div>
+
+<p>
+I'm an aspiring Frontend Developer and Cybersecurity Enthusiast
+with a passion for building modern digital experiences,
+understanding technology and exploring the world of ethical hacking.
+</p>
+
+<a href="#projects" class="btn">Explore Projects ↗</a>
+
+<a href="#contact" class="btn btn-outline">Contact Me</a>
+
+<a href="assets/documents/Iseoluwa-CV.pdf"
+class="btn btn-outline" download>Download CV ↓</a>
+
+<div class="status">
+● CURRENT STATUS: LEARNING, BUILDING & IMPROVING
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container reveal">
+
+<div class="section-tag">01 / WHO AM I?</div>
+<h2 class="section-title">About <span>Me</span></h2>
+
+<p class="section-description">
+A curious mind, a developer in progress and a student of technology.
+</p>
+
+<div class="about-box">
+<p>
+My name is Iseoluwa. I'm passionate about technology,
+frontend development, cybersecurity and understanding
+how digital systems work.
+
+<br><br>
+
+I enjoy building websites, experimenting with code,
+exploring Linux environments and learning about
+digital security.
+
+<br><br>
+
+I'm currently developing my skills in HTML, CSS,
+JavaScript, Termux, Linux and ethical hacking fundamentals.
+
+<br><br>
+
+My long-term ambition is to become a versatile technology
+professional who can create digital products and understand
+how to protect them.
+
+<br><br>
+
+I believe in continuous learning, practical experience
+and building something meaningful with every new skill.
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container reveal">
+
+<div class="section-tag">02 / TECHNICAL ARSENAL</div>
+<h2 class="section-title">My <span>Skills</span></h2>
+
+<p class="section-description">
+Technologies and tools I'm learning and developing through practice.
+I distinguish my current experience from skills still in progress.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-icon">⌨️</div>
+<h3>Frontend Development</h3>
+<p>Creating responsive websites and interactive interfaces.</p>
+<div class="tags">
+<span>HTML5</span>
+<span>CSS3</span>
+<span>JavaScript</span>
+<span>Responsive Design</span>
+</div>
+</div>
+
+<div class="card">
+<div class="card-icon">🛡️</div>
+<h3>Cybersecurity</h3>
+<p>Learning security fundamentals and ethical testing in authorised environments.</p>
+<div class="tags">
+<span>Networking Basics</span>
+<span>Web Security</span>
+<span>Linux Basics</span>
+<span>Ethical Hacking</span>
+</div>
+</div>
+
+<div class="card">
+<div class="card-icon">💻</div>
+<h3>Tools & Environments</h3>
+<p>Exploring developer tools and command-line environments.</p>
+<div class="tags">
+<span>Termux</span>
+<span>Git</span>
+<span>GitHub</span>
+<span>VS Code</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container reveal">
+
+<div class="section-tag">03 / SELECTED WORK</div>
+<h2 class="section-title">Featured <span>Projects</span></h2>
+
+<p class="section-description">
+Projects and experiments demonstrating my development journey.
+Replace the sample links with your actual published projects.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-icon">🌐</div>
+<h3>Personal Portfolio</h3>
+<p>
+A professional portfolio built to showcase my development
+skills, projects and cybersecurity learning journey.
+</p>
+<div class="tags">
+<span>HTML</span><span>CSS</span><span>JavaScript</span>
+</div>
+<a href="#home" class="project-link">VIEW PROJECT ↗</a>
+</div>
+
+<div class="card">
+<div class="card-icon">🏦</div>
+<h3>NEUROX Banking UI</h3>
+<p>
+A fintech interface project exploring modern banking
+dashboards, user experience and frontend development.
+</p>
+<div class="tags">
+<span>Frontend</span><span>UI Design</span><span>JavaScript</span>
+</div>
+<a href="https://github.com/ISEOLUWA"
+target="_blank" rel="noopener noreferrer"
+class="project-link">VIEW REPOSITORIES ↗</a>
+</div>
+
+<div class="card">
+<div class="card-icon">🐧</div>
+<h3>Termux Experiments</h3>
+<p>
+A collection of learning exercises involving Linux commands,
+terminal operations and networking fundamentals.
+</p>
+<div class="tags">
+<span>Termux</span><span>Linux</span><span>CLI</span>
+</div>
+<a href="#labs" class="project-link">EXPLORE LAB NOTES ↗</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SECURITY LABS -->
+<section id="labs">
+<div class="container reveal">
+
+<div class="section-tag">04 / SECURITY RESEARCH</div>
+<h2 class="section-title">Cybersecurity <span>Lab Notes</span></h2>
+
+<p class="section-description">
+My personal learning documentation. These are study topics
+and lab exercises, not claims of professional security experience.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-icon">🐧</div>
+<h3>Linux & Termux Fundamentals</h3>
+<p>
+Understanding directories, files, permissions, packages
+and command-line operations.
+</p>
+<div class="tags">
+<span>Linux</span><span>Termux</span><span>Beginner</span>
+</div>
+</div>
+
+<div class="card">
+<div class="card-icon">🌐</div>
+<h3>Networking Fundamentals</h3>
+<p>
+Learning IP addresses, DNS, ports, protocols
+and how devices communicate.
+</p>
+<div class="tags">
+<span>Networking</span><span>TCP/IP</span><span>DNS</span>
+</div>
+</div>
+
+<div class="card">
+<div class="card-icon">🔐</div>
+<h3>Web Security Basics</h3>
+<p>
+Studying authentication, password security,
+input validation and common web vulnerabilities.
+</p>
+<div class="tags">
+<span>OWASP</span><span>Web Security</span><span>Learning</span>
+</div>
+</div>
+
+</div>
+
+<br>
+
+<div class="terminal">
+<div class="terminal-head">
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+<span class="mono" style="margin-left:10px;color:#9caf9f;font-size:11px">
+iseoluwa@termux:~
+</span>
+</div>
+
+<div class="terminal-body">
+<span>iseoluwa@termux:~$</span> whoami<br>
+Frontend Developer in progress<br><br>
+
+<span>iseoluwa@termux:~$</span> interests<br>
+Web Development<br>
+Cybersecurity<br>
+Linux & Termux<br><br>
+
+<span>iseoluwa@termux:~$</span> mission<br>
+Learn. Build. Secure. Repeat.<br><br>
+
+<span>iseoluwa@termux:~$</span> _
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- GITHUB -->
+<section id="github">
+<div class="container reveal">
+
+<div class="section-tag">05 / OPEN SOURCE</div>
+<h2 class="section-title">My <span>GitHub Activity</span></h2>
+
+<p class="section-description">
+Explore my repositories, code experiments and development progress.
+</p>
+
+<div class="github-box">
+
+<h3 class="green mono">github.com/ISEOLUWA</h3>
+
+<img
+src="https://github-readme-stats.vercel.app/api?username=ISEOLUWA&show_icons=true&theme=chartreuse-dark&hide_border=true"
+alt="GitHub statistics"
+loading="lazy"
+onerror="this.style.display='none'">
+
+<img
+src="https://github-readme-stats.vercel.app/api/top-langs/?username=ISEOLUWA&layout=compact&theme=chartreuse-dark&hide_border=true"
+alt="Most used programming languages"
+loading="lazy"
+onerror="this.style.display='none'">
+
+<a href="https://github.com/ISEOLUWA"
+target="_blank" rel="noopener noreferrer"
+class="btn">Visit My GitHub ↗</a>
+
+</div>
+</div>
+</section>
+
+<!-- CV -->
+<section id="cv">
+<div class="container reveal">
+
+<div class="section-tag">06 / PROFESSIONAL PROFILE</div>
+<h2 class="section-title">My <span>Resume</span></h2>
+
+<div class="cv-box">
+<h3 class="green">Want to know more about my experience?</h3>
+<p style="color:#9caf9f;margin:15px 0">
+Download my CV to explore my educational background,
+technical interests, skills and projects.
+</p>
+
+<a href="assets/documents/Iseoluwa-CV.pdf"
+download class="btn">Download My CV ↓</a>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container reveal">
+
+<div class="section-tag">07 / GET IN TOUCH</div>
+
+<div class="contact-box">
+<h2 class="section-title">Let's Build Something <span>Great.</span></h2>
+
+<p>
+Open to learning opportunities, collaborations,
+frontend projects and conversations about technology.
+</p>
+
+<a href="mailto:ogunmolaiseoluwa1@gmail.com"
+class="email">ogunmolaiseoluwa1@gmail.com</a>
+
+<a href="mailto:ogunmolaiseoluwa1@gmail.com"
+class="btn">Send Me an Email ↗</a>
+
+<!-- Replace YOUR_NUMBER with your WhatsApp number.
+Use international format without + or spaces. -->
+<a href="https://wa.me/YOUR_NUMBER"
+target="_blank" rel="noopener noreferrer"
+class="btn btn-outline">WhatsApp Me ↗</a>
+
+<a href="https://github.com/ISEOLUWA"
+target="_blank" rel="noopener noreferrer"
+class="btn btn-outline">GitHub ↗</a>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<p>© <span id="year"></span> <span>ISEOLUWA DEV</span>. All rights reserved.</p>
+<p class="mono" style="margin-top:8px">
+Designed with curiosity. Built with code.
+</p>
+</footer>
+
+<script>
+
+// MOBILE NAVIGATION
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  const opened = navLinks.classList.toggle("active");
+
+  menuBtn.setAttribute("aria-expanded", opened);
+  menuBtn.textContent = opened ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "☰";
+  });
+});
+
+// AUTOMATIC YEAR
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// TYPING ANIMATION
+const phrases = [
+  "Frontend Developer.",
+  "Cybersecurity Enthusiast.",
+  "Ethical Hacking Learner.",
+  "Termux & Linux Explorer."
+];
+
+const typingText = document.getElementById("typingText");
+
+let phraseIndex = 0;
+let characterIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+  const phrase = phrases[phraseIndex];
+
+  if (deleting) {
+    characterIndex--;
+  } else {
+    characterIndex++;
+  }
+
+  typingText.textContent =
+    phrase.substring(0, characterIndex);
+
+  let delay = deleting ? 45 : 85;
+
+  if (!deleting && characterIndex === phrase.length) {
+    deleting = true;
+    delay = 1400;
+  } else if (deleting && characterIndex === 0) {
+    deleting = false;
+    phraseIndex = (phraseIndex + 1) % phrases.length;
+    delay = 350;
+  }
+
+  setTimeout(typeEffect, delay);
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  typeEffect();
+} else {
+  typingText.textContent = phrases[0];
+}
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
+htpps://wa.me.2349115069239
